@@ -2,8 +2,8 @@ import React from "react";
 import styles from "../styles/CartModal.module.css";
 import { useValue } from "../itemContext.jsx";
 
-function CartModal({toggle, handleReset}) {
-  const {total, cart} = useValue();
+function CartModal() {
+  const {total,toggle, handleReset,handleRemove, cart} = useValue();
 
   return (
     <div className={styles.cartModal}>
@@ -14,12 +14,12 @@ function CartModal({toggle, handleReset}) {
         Clear
       </div>
       <div className={styles.itemContainer}>
-        {cart.map(i => {
+        {cart.map((item) => {
           return (
-            <div className={styles.cartCard} key={i.id}>
-              <h1>{i.name}</h1>
-              <h3>{i.qty}</h3>
-              <h3>{i.qty * i.price}</h3>
+            <div className={styles.cartCard} key={item.id}>
+              <h1>{item.name}</h1>
+              <h3>X {item.qty} </h3>
+              <h3>X {item.qty * item.price}</h3>
             </div>
           )
         })}
